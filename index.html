@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>listik</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      text-align: center;
+    }
+    h1 { padding: 20px; }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      background: #00ff9c;
+    }
+    img {
+      max-width: 90%;
+      margin-top: 20px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>😂 listik</h1>
+<button onclick="loadMeme()">Новый мем</button>
+<br><br>
+<img id="meme">
+
+<script>
+async function loadMeme() {
+  const res = await fetch("https://meme-api.com/gimme");
+  const data = await res.json();
+  document.getElementById("meme").src = data.url;
+}
+loadMeme();
+</script>
+
+</body>
+</html>
